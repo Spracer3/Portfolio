@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnav Das, engineer’s notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d2a44;--pen:#1747a6;--red:#b3261e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;background:#fbfaf4 linear-gradient(#d6e2ee 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(#d6e2ee 1px,transparent 1px),linear-gradient(90deg,#d6e2ee 1px,transparent 1px)}
+.page{max-width:900px;margin:auto;padding:32px 20px 64px 44px;position:relative}
+.page:before{content:"";position:absolute;top:0;bottom:0;left:26px;border-left:2px solid #e5908b}
+h1,h2,h3,.margin,.box{font-family:Kalam,cursive}
+h1{font-size:clamp(3.2rem,13vw,6.5rem);line-height:1.15;margin:30px 0 0}
+h1 span{background:linear-gradient(transparent 62%,#ffe766 62% 90%,transparent 90%)}
+h2{font-size:2rem;margin:64px 0 8px;color:var(--pen)}h3{font-size:1.7rem;line-height:1.3;margin:52px 0 4px}
+a{color:var(--pen);text-underline-offset:4px}
+:focus-visible{outline:3px dashed var(--red);outline-offset:4px}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-weight:700}
+.sketch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:14px 0}
+.box{position:relative;background:#fbfaf4;border:0;color:var(--ink);font-size:1.15rem;padding:14px 18px;cursor:pointer}
+.box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.box path,.arrow path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.box[aria-pressed=true]{background:#fff3a3}
+.box[aria-pressed=true] path{stroke:var(--red);stroke-width:3}
+.arrow{width:34px;height:18px;flex:none}
+.wait path{opacity:0}
+.drawn path{animation:ink .5s both;animation-delay:var(--d)}
+@keyframes ink{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(-20% -20% -20% -20%)}}
+.margin{color:var(--red);font-size:1.2rem;border-left:3px solid var(--red);padding-left:14px;min-height:3.4em;transform:rotate(-.6deg)}
+dl{margin:0}dl div{display:grid;grid-template-columns:180px 1fr;gap:4px 20px;padding:12px 0;border-bottom:2px dashed #9fb0c8}
+dt{font:700 1.2rem Kalam,cursive}dd{margin:0}
+@media(max-width:560px){dl div{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.wait path{opacity:1}}
+h1 span{background:linear-gradient(transparent 58%,#ffd93d 58% 92%,transparent 92%)}
+h2{display:table;padding:0 14px;color:var(--ink);background:#7fe0c3;transform:rotate(-1deg)}
+h2:nth-of-type(2){background:#ffb3c7}h2:nth-of-type(3){background:#b9d4ff}h2:nth-of-type(4){background:#ffd93d}
+.links a{color:var(--ink);text-decoration:none;padding:6px 14px;border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);background:#ffd93d}
+.links a:nth-child(2){background:#7fe0c3}.links a:nth-child(3){background:#b9d4ff}.links a:nth-child(4){background:#ffb3c7}
+.links a:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+#lines section{position:relative;margin-top:44px;padding:8px 22px 24px;background:color-mix(in srgb,var(--c) 9%,#fffdf7);border:2px solid var(--c);border-radius:6px 18px 8px 14px;box-shadow:6px 7px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+#lines section:before{content:"";position:absolute;top:-13px;left:42%;width:110px;height:26px;background:color-mix(in srgb,var(--c) 40%,transparent);transform:rotate(-3deg)}
+#lines h3{margin-top:18px;color:var(--c)}#lines a{color:var(--c);font-weight:700}
+.box path{stroke:var(--c)}.arrow path{stroke:var(--c)}
+.box[aria-pressed=true]{background:var(--c);color:#fff}.box[aria-pressed=true] path{stroke:var(--ink)}
+.margin{color:var(--ink);border:0;background:#fff08a;padding:12px 18px;box-shadow:3px 5px 8px #0002}
+#lines section:nth-child(2) .margin{background:#c7f5d9}#lines section:nth-child(3) .margin{background:#cfe3ff}#lines section:nth-child(4) .margin{background:#ffd3e2}
+dt{color:var(--pen)}dl div:nth-child(2) dt{color:#00754a}dl div:nth-child(3) dt{color:#c8102e}dl div:nth-child(4) dt{color:#7a2e8e}
+.act{font:700 1.1rem Kalam,cursive;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px 6px 14px 8px;padding:6px 14px;margin:0 10px 10px 0;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.act:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.act[aria-pressed=true]{background:#ffd93d}
+.lab{margin:18px 0;padding:14px;border:2px dashed var(--c);background:#fff}.lab p{margin:6px 0}
+.docks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.docks .act{margin:0;min-height:76px}.docks .shut{background:repeating-linear-gradient(45deg,#ffd3e2 0 8px,#fff 8px 16px)}
+</style>
+</head>
+<body>
+<main class="page">
+<h1><span>Arnav Das</span></h1>
+<p>AI and full-stack engineer in Mumbai. This is my notebook: what I built, how it works and why I built it that way.</p>
+<div class="links"><a href="resume.pdf" download="Arnav_Das_Resume.pdf">Download resume</a><a href="https://github.com/Spracer3">GitHub</a><a href="https://www.linkedin.com/in/arnav-das-76494b280">LinkedIn</a><a href="https://leetcode.com/u/Spracer2">LeetCode</a></div>
+<h2>Sketches</h2>
+<p>Tap any box to read my margin note on it.</p>
+<div id="lines"></div>
+<h2>Experience and record</h2>
+<dl>
+<div><dt>Vertech India</dt><dd>Web Developer Intern, June to July 2024. Delivered websites for schools, clinics and retail clients with React, Next.js and Node.js, from domain and hosting to maintenance.</dd></div>
+<div><dt>LeetCode</dt><dd>900+ problems solved in C++, contest rating 1850+, global rank 776 in Weekly Contest 510.</dd></div>
+<div><dt>Hackathons</dt><dd>1st place at NMIMS MPTSE ACE and LMTCOE’s ZYPHER. Top 2 at Codetantara TSEC NFC 2025.</dd></div>
+<div><dt>Education</dt><dd>B.E. Computer Engineering, Thadomal Shahani Engineering College, 2023 to 2027 (expected). CGPA 9.4. Azure AI Fundamentals (AI-900).</dd></div>
+</dl>
+
+<h2>Toolbox</h2>
+<dl>
+<div><dt>GenAI</dt><dd>LangChain, LangGraph, vector, vectorless and multimodal RAG, ChromaDB</dd></div>
+<div><dt>Backend</dt><dd>Python, FastAPI, Node.js, Express, PostgreSQL, MongoDB, MySQL, Redis, RabbitMQ</dd></div>
+<div><dt>Frontend</dt><dd>React, Next.js, JavaScript, Tailwind CSS, WebSockets</dd></div>
+<div><dt>Cloud</dt><dd>AWS (EC2, S3, RDS, IAM), Docker, Kubernetes, GitHub Actions, Linux</dd></div>
+<div><dt>Foundations</dt><dd>C++, Java, data structures and algorithms, OOP, DBMS, system design</dd></div>
+</dl>
+<h2>Write to me</h2>
+<p>I’m looking for software, GenAI and analyst roles: <a href="mailto:arnavdas167@gmail.com">arnavdas167@gmail.com</a></p>
+</main>
+<script>
+const P=[
+["HookRelay","Reliable webhook delivery","#c8102e","A relay for payment events. k6 load test at 20 requests per second: 600 of 600 delivered, 27 ms p95 ingest latency. Python, FastAPI, PostgreSQL, RabbitMQ, Redis, Docker, Kubernetes.","HookRelay",[
+["Ingest","Verifies each incoming event and applies rate limiting."],["Outbox","Stores the event first, so it is still accepted if RabbitMQ is down."],["Queue","RabbitMQ holds events for delivery."],["Deliver","Retries with backoff, with idempotency for repeats."],["Dead letters","Failed events are kept and can be replayed."]]],
+["StockAnalysis-RAG","Cited answers from earnings reports","#00754a","A financial chatbot using Python, LangChain, LangGraph, a vector database and Groq.","Financial-HybridRAG",[
+["Ingest","Reads PDFs, scanned images and financial tables."],["Index","Builds semantic chunks and a PageIndex tree."],["Retrieve","Hybrid search, Multi-Query fusion and a vectorless walk through the contents."],["Rerank","Adaptively reorders the passages."],["Answer","Reasons over the results and cites sections."]]],
+["AI Investigation Platform","Evidence into a knowledge graph","#0a63c9","React, Node.js, Express, FastAPI, Neo4j, ChromaDB and Cytoscape.","AI-Investigation-Platform",[
+["Evidence","Extracts text from PDFs and images with OCR."],["Retrieval","Finds relevant passages with sentence-transformers and ChromaDB."],["Graph","Builds a case-scoped Neo4j graph of entities and relationships."],["Reasoning","Llama 3.x answers graph questions and suggests hidden links."],["Simulation","An agent tests what-if scenarios and estimates risk shifts."]]],
+["Smart Berth Allocation & Port Scheduling","Multi-agent port scheduling","#7a2e8e","Final-year team project with a live dashboard. React, TypeScript, FastAPI, WebSockets.","BE-Project",[
+["Arrivals","Ships join a waiting queue with a priority level."],["Supervisor","An LLM agent orchestrates the other agents."],["Planner","Assigns berths and cranes with a priority-weighted greedy heuristic."],["Validator","Checks each plan against constraints."],["Replan","After a breakdown or emergency, only affected ships are re-planned."]]]];
+
+const rough=()=>{const j=()=>(Math.random()*5-2.5).toFixed(1);
+const p=()=>`M${+j()+2} ${+j()+4} Q50 ${+j()+2} ${98+ +j()} ${+j()+4} Q${98+ +j()} 20 ${98+ +j()} ${36+ +j()} Q50 ${38+ +j()} ${2+ +j()} ${36+ +j()} Q${2+ +j()} 20 ${2+ +j()} ${+j()+3}`;
+return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="${p()}"/></svg>`};
+const arrow='<svg class="arrow" viewBox="0 0 34 18" aria-hidden="true"><path d="M3 10Q15 6 30 9M23 3L31 9L22 14"/></svg>';
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('wait','drawn');io.unobserve(e.target)}})):null;
+P.forEach(([name,tag,color,desc,repo,stops])=>{
+const s=document.createElement('section');s.style.setProperty('--c',color);
+s.innerHTML=`<h3>${name}</h3><p>${desc}</p><div class="sketch ${io?'wait':''}"></div><p class="margin" aria-live="polite"></p><a href="https://github.com/Spracer3/${repo}">View the code</a>`;
+const sk=s.querySelector('.sketch'),note=s.querySelector('.margin');
+stops.forEach(([label,text],i)=>{
+if(i)sk.insertAdjacentHTML('beforeend',arrow);
+const b=document.createElement('button');b.type='button';b.className='box';b.innerHTML=label+rough();
+b.onclick=()=>{sk.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));note.textContent=text};
+sk.append(b);if(!i)b.click();});
+[...sk.children].forEach((el,i)=>el.style.setProperty('--d',i*.18+'s'));
+document.getElementById('lines').append(s);if(io)io.observe(sk);
+});
+
+const el=(tag,cls,text,parent)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e};
+const secs=[...document.querySelectorAll('#lines section')];
+// send a request through any sketch
+secs.forEach(s=>{const boxes=[...s.querySelectorAll('.box')];let t;const run=el('button','act','▶ Send a request through',s);
+s.querySelector('.sketch').before(run);
+run.onclick=()=>{clearInterval(t);let i=0;boxes[0].click();t=setInterval(()=>{if(++i<boxes.length)boxes[i].click();else clearInterval(t)},1300)}});
+function lab(s,title){const d=el('div','lab','',s);el('p','',title,d).style.fontWeight=700;return d}
+// HookRelay: queue outage demo
+{const d=lab(secs[0],'Try it: unplug the queue (a simplified simulation)');
+const send=el('button','act','Send a webhook',d),plug=el('button','act','Unplug RabbitMQ',d),out=el('p','','',d);out.setAttribute('aria-live','polite');
+let down=false,held=0,done=0;const draw=()=>out.textContent=`Waiting in outbox: ${held}. Delivered: ${done}. ${down?'Queue is down, but events are still accepted.':'Queue is up.'}`;
+send.onclick=()=>{down?held++:done++;draw()};
+plug.onclick=()=>{down=!down;plug.textContent=down?'Plug it back in':'Unplug RabbitMQ';plug.setAttribute('aria-pressed',down);if(!down){done+=held;held=0}draw()};draw()}
+// Berth: localised re-planning demo
+{const d=lab(secs[3],'Try it: tap a berth to break it (a simplified simulation)');
+const docks=el('div','docks','',d),out=el('p','','Only the affected ship should move.',d);out.setAttribute('aria-live','polite');
+const rank={Tanker:1,Cargo:2,Ferry:3},at=['Tanker','Cargo','Ferry',null],shut=[0,0,0,0];let wait=[];
+const fill=()=>at.forEach((v,i)=>{if(!v&&!shut[i]&&wait.length)at[i]=wait.shift()});
+const draw=()=>[...docks.children].forEach((b,i)=>{b.textContent=`Berth ${i+1}: ${shut[i]?'broken':at[i]||'free'}`;b.classList.toggle('shut',!!shut[i])});
+at.forEach((_,i)=>el('button','act','',docks).onclick=()=>{shut[i]^=1;const ship=at[i];
+if(shut[i]&&ship){at[i]=null;wait.push(ship);wait.sort((a,b)=>rank[a]-rank[b])}
+fill();draw();out.textContent=wait.length?`Waiting for a berth: ${wait.join(', ')}.`:'Every ship has a berth. The unaffected ones stayed put.'});draw()}
+</script>
+</body>
+</html>
